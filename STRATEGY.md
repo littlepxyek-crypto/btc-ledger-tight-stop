@@ -93,4 +93,8 @@ asset arrives exactly one 900000 ms step after the decision
 candle; any other gap means the ledger rejected it and the state
 rolls back. After a main sell fills, the bot immediately sells
 once more to sweep residual dust left by sizing the first sale off
-the decision candle's close.
+the decision candle's close. Two smaller rules keep the stream
+unambiguous: a malformed input line is answered with `hold` and
+changes no state at all, and when two assets show the identical
+deepest dip, the tie breaks in the fixed order ETH, then SOL, then
+RAY — never by arrival order or by chance.
